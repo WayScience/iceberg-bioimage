@@ -159,7 +159,7 @@ def test_join_image_assets_with_profiles_accepts_profile_dataset_override() -> N
 
 def test_create_duckdb_connection() -> None:
     connection = create_duckdb_connection()
-    result = connection.execute("SELECT 1 AS value").arrow().read_all()
+    result = connection.execute("SELECT 1 AS value").to_arrow_table()
     connection.close()
 
     assert result.to_pydict() == {"value": [1]}

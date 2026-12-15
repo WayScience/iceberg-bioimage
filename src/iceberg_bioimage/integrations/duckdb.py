@@ -125,7 +125,9 @@ def join_image_assets_with_profiles(  # noqa: PLR0913
                 "AND ia.array_path IS NOT DISTINCT FROM ci.array_path"
             )
 
-        return _as_arrow_table(duckdb_connection.execute("\n".join(query)).arrow())
+        return _as_arrow_table(
+            duckdb_connection.execute("\n".join(query)).to_arrow_table()
+        )
     finally:
         if owns_connection:
             duckdb_connection.close()
