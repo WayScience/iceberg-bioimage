@@ -20,7 +20,7 @@ jobs:
     steps:
       # release-drafter/release-drafter v6.1.0
       # yamllint disable rule:line-length
-      - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea
+      - uses: release-drafter/release-drafter@219950ee989b0cc9e6515de35a006bb6686309b7
       # yamllint enable rule:line-length
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
